@@ -11,6 +11,7 @@
       --primary: #0f4c5c;
       --primary-dark: #093540;
       --accent: #e36414;
+      --danger: #c62828;
       --bg: #f3f6f7;
       --card: #ffffff;
       --text: #1b262c;
@@ -26,7 +27,7 @@
     }
     header h1 { margin: 0; font-size: 1.2rem; }
     header p { margin: 4px 0 0; font-size: .84rem; opacity: .92; }
-    .container { max-width: 860px; margin: auto; padding: 14px; }
+    .container { max-width: 920px; margin: auto; padding: 14px; }
     .welcome-card {
       background: linear-gradient(120deg, #ffffff, #e9f3f5);
       border: 1px solid #c9dfe4; border-right: 5px solid var(--primary);
@@ -43,35 +44,47 @@
       width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
       font-size: .95rem; background: #fff; outline: none; margin-bottom: 12px;
     }
-    .section-title { margin: 8px 0 10px; font-size: .98rem; color: var(--primary); font-weight: 700; }
+    .section-title { margin: 10px 0 10px; font-size: .98rem; color: var(--primary); font-weight: 700; display:flex; justify-content:space-between; align-items:center; }
     .icons-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px;
     }
-    @media (min-width: 640px) { .icons-grid { grid-template-columns: repeat(6, 1fr); } }
+    @media (min-width: 640px) { .icons-grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 820px) { .icons-grid { grid-template-columns: repeat(6, 1fr); } }
     .service-tile {
-      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 12px 8px; text-align: center; cursor: pointer;
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px 6px; text-align: center; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 6px;
       transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
-      box-shadow: 0 2px 6px rgba(0,0,0,.04);
+      box-shadow: 0 2px 5px rgba(0,0,0,.03);
     }
     .service-tile .icon {
-      width: 46px; height: 46px; border-radius: 14px;
+      width: 42px; height: 42px; border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.45rem; background: #edf5f7;
+      font-size: 1.35rem; background: #edf5f7;
     }
-    .service-tile .label { font-size: .8rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .service-tile .label { font-size: .76rem; font-weight: 700; color: var(--text); line-height: 1.25; }
     .service-tile.active {
       border-color: var(--primary); background: #e8f3f5;
       box-shadow: 0 4px 12px rgba(15,76,92,.14); transform: translateY(-1px);
     }
     .service-tile.active .icon { background: var(--primary); color: #fff; }
+    .service-tile.emergency .icon { background: #fdecec; }
+    .service-tile.emergency.active { border-color: var(--danger); background: #fff1f1; }
+    .service-tile.emergency.active .icon { background: var(--danger); color: #fff; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.04);
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .badge { font-size: .76rem; background: #e8f1f3; color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
+    .card-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pin-btn {
+      border: 1px solid #c9ddf8; background: #eef5ff; color: #1a73e8;
+      border-radius: 999px; padding: 3px 9px; font-size: .75rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .pin-btn.has-loc { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+    .badge { font-size: .75rem; background: #e8f1f3; color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
+    .badge.emergency { background: #fdecec; color: var(--danger); }
     .menu-box {
       background: #f8fafb; border-radius: 10px; padding: 10px; margin-top: 10px;
       font-size: .86rem; white-space: pre-line; border: 1px dashed #d3dfe4;
@@ -79,10 +92,11 @@
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .btn {
       text-decoration: none; border: none; border-radius: 10px; padding: 9px 12px;
-      font-size: .85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      font-size: .84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-call { background: var(--primary); color: #fff; }
     .btn-wa { background: #1ea952; color: #fff; }
+    .btn-map { background: #1a73e8; color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-light { background: #eef3f5; color: var(--text); }
     input, select, textarea {
@@ -99,28 +113,43 @@
     }
     .nav button.active { color: var(--primary); font-weight: 700; }
     .hidden { display: none; }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.48);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 460px;
+      padding: 18px; box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    .modal h3 { margin: 0 0 6px; color: var(--primary); }
+    .modal p { margin: 0 0 12px; font-size: .85rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <header>
     <h1>🏘️ دليل مدينة الفردوس</h1>
-    <p>خدمات • مطاعم ومنيوهات • موان • جروبات واتساب وتوصيل</p>
+    <p>كل خدمات المدينة • لوكيشن لكل مكان • طوارئ • جروبات</p>
   </header>
 
   <main class="container">
     <section id="tab-directory">
       <div class="welcome-card">
         <h2>أهلاً وسهلاً بسكان مدينة الفردوس 🌟</h2>
-        <p>كل خدمات المدينة في مكان واحد: صيدليات، بقالة، موان وصيانة، مطاعم بالمنيوهات، وتوصيل سريع — اختار الأيقونة المناسبة للوصول فوراً.</p>
+        <p>كل خدمات المدينة في مكان واحد: صيدليات، ماكينات صرافة باللوكيشن، مخابز، فنيين، عيادات، حضانات، مطاعم، طوارئ وأمن المدينة.</p>
       </div>
 
       <div id="alerts-area"></div>
 
       <div class="search-box">
-        <input id="searchInput" type="search" placeholder="ابحث عن صيدلية، مطعم، سباك، موان، أو جروب..." oninput="render()" />
+        <input id="searchInput" type="search" placeholder="ابحث عن صيدلية، ATM، مخبز، عيادة، سباك، أو طوارئ..." oninput="render()" />
       </div>
 
-      <div class="section-title">الخدمات السريعة</div>
+      <div class="section-title">
+        <span>الخدمات السريعة</span>
+        <span id="currentCatLabel" style="font-size:.82rem;color:var(--muted);font-weight:600;">الكل</span>
+      </div>
       <div class="icons-grid" id="serviceIconsGrid"></div>
 
       <div id="itemsList"></div>
@@ -136,24 +165,18 @@
 
     <section id="tab-admin" class="hidden">
       <div class="card">
-        <h3>➕ إضافة خدمة أو مطعم أو جروب</h3>
+        <h3>➕ إضافة خدمة / ماكينة صرافة / جروب / تنبيه</h3>
         <select id="fType">
-          <option value="service">خدمة / محل</option>
+          <option value="service">خدمة / محل / مكان</option>
           <option value="group">جروب واتساب / توصيل</option>
           <option value="alert">تنبيه / إعلان عاجل</option>
         </select>
-        <input id="fName" placeholder="الاسم (مثال: صيدلية الشفاء / بيتزا روما)" />
-        <select id="fCategory">
-          <option value="صيدليات">صيدليات</option>
-          <option value="بقالة وسوبر ماركت">بقالة وسوبر ماركت</option>
-          <option value="موان وصيانة">موان وصيانة</option>
-          <option value="مطاعم">مطاعم</option>
-          <option value="توصيل ودليفري">توصيل ودليفري</option>
-          <option value="جروبات خدمية">جروبات خدمية</option>
-        </select>
-        <input id="fPhone" placeholder="رقم الهاتف (مثال: 010xxxxxxxx)" />
+        <input id="fName" placeholder="الاسم (مثال: ماكينة ATM البنك الأهلي / مخبز البركة)" />
+        <select id="fCategory"></select>
+        <input id="fPhone" placeholder="رقم الهاتف (اختياري لماكينات الصرافة)" />
+        <input id="fMapUrl" placeholder="رابط اللوكيشن على خرائط جوجل (اختياري)" />
         <input id="fLink" placeholder="رابط واتساب / منيو (اختياري)" />
-        <textarea id="fMenu" rows="3" placeholder="المنيو أو التفاصيل أو نص التنبيه..."></textarea>
+        <textarea id="fMenu" rows="3" placeholder="العنوان التفصيلي / المنيو / المواعيد / نص التنبيه..."></textarea>
         <button class="btn btn-accent" onclick="addItem()">حفظ في الدليل</button>
       </div>
 
@@ -169,6 +192,23 @@
     </section>
   </main>
 
+  <!-- نافذة إضافة/تعديل اللوكيشن لأي عنصر -->
+  <div class="modal-backdrop" id="locModal">
+    <div class="modal">
+      <h3>📍 إضافة / تعديل اللوكيشن</h3>
+      <p id="locModalSubtitle">اختر المكان واحفظ رابط خرائط جوجل أو التقط موقعك الحالي.</p>
+      <input id="locInput" type="url" placeholder="الصق رابط Google Maps هنا..." />
+      <div class="actions" style="margin-top:4px;margin-bottom:12px;">
+        <button type="button" class="btn btn-light" onclick="useCurrentGPS()">📡 موقعي الحالي (GPS)</button>
+        <button type="button" class="btn btn-light" onclick="clearLocation()">🗑️ حذف اللوكيشن</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-map" onclick="saveLocation()">حفظ اللوكيشن</button>
+        <button type="button" class="btn btn-light" onclick="closeLocModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="nav">
     <button class="active" data-tab="directory" onclick="switchTab('directory', this)">🏠 الدليل</button>
     <button data-tab="groups" onclick="switchTab('groups', this)">💬 الجروبات</button>
@@ -176,31 +216,69 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = 'ferdous_guide_data_v2';
+    const STORAGE_KEY = 'ferdous_guide_data_v4';
+    let editingItemId = null;
+
     const SERVICE_TILES = [
       { key: 'الكل', label: 'الكل', icon: '✨' },
       { key: 'صيدليات', label: 'صيدليات', icon: '💊' },
+      { key: 'ماكينات صرافة', label: 'ماكينات صرافة', icon: '🏧' },
       { key: 'بقالة وسوبر ماركت', label: 'بقالة وماركت', icon: '🛒' },
-      { key: 'موان وصيانة', label: 'موان وصيانة', icon: '🛠️' },
+      { key: 'مخابز', label: 'مخابز', icon: '🥖' },
+      { key: 'محلات خضار', label: 'محلات خضار', icon: '🥦' },
       { key: 'مطاعم', label: 'مطاعم ومنيوهات', icon: '🍽️' },
-      { key: 'توصيل ودليفري', label: 'توصيل ودليفري', icon: '🛵' }
+      { key: 'توصيل ودليفري', label: 'توصيل ودليفري', icon: '🛵' },
+      { key: 'عيادات', label: 'عيادات', icon: '🏥' },
+      { key: 'موان وصيانة', label: 'موان وصيانة', icon: '🛠️' },
+      { key: 'فنيين المدينة', label: 'فنيين المدينة', icon: '👷' },
+      { key: 'مراكز صيانة سيارات', label: 'صيانة سيارات', icon: '🚗' },
+      { key: 'مغسلة سيارات', label: 'مغسلة سيارات', icon: '🚿' },
+      { key: 'مغسلة ملابس', label: 'مغسلة ملابس', icon: '🧺' },
+      { key: 'حضانات ودروس', label: 'حضانات ودروس', icon: '🎒' },
+      { key: 'مكتبات', label: 'مكتبات', icon: '📚' },
+      { key: 'الجهاز التنفيذي', label: 'الجهاز التنفيذي', icon: '🏛️' },
+      { key: 'أمن المدينة', label: 'أمن المدينة', icon: '🛡️' },
+      { key: 'أرقام طوارئ ونجدة', label: 'طوارئ ونجدة', icon: '🚨', emergency: true }
     ];
+
     let activeCategory = 'الكل';
 
     const DEFAULT_DATA = {
       alerts: [
-        { id: 'a1', title: 'تنبيه لسكان مدينة الفردوس', text: 'لضمان وصول أحدث الأسعار والمنيوهات، راجع قسم الجروبات أو التحديثات.' }
+        { id: 'a1', title: 'تنبيه لسكان مدينة الفردوس', text: 'يمكنك إضافة أو تعديل اللوكيشن لأي مكان مباشرة من علامة 📍 بجانب الاسم.' }
       ],
       items: [
-        { id: 1, type: 'service', category: 'صيدليات', name: 'صيدلية ادم وحمزة', phone: '01001316485', menu: 'توصيل سريع داخل مدينة الفردوس • استشارات صيدلانية', link: '' },
-        { id: 2, type: 'service', category: 'صيدليات', name: 'صيدلية النور (24 ساعة)', phone: '01000000001', menu: 'توصيل سريع داخل المدينة • استشارات صيدلانية', link: '' },
-        { id: 3, type: 'service', category: 'مطاعم', name: 'مشويات وبيتزا الفردوس', phone: '01000000002', menu: 'بيتزا مارجريتا 160ج • كريب شاورما 110ج • وجبة كفتة 240ج', link: '' },
-        { id: 4, type: 'service', category: 'موان وصيانة', name: 'موان وأدوات صحية - أبو يوسف', phone: '01000000003', menu: 'سباكة، كهرباء، محابس، فلاتر، تشطيب سريع', link: '' },
-        { id: 5, type: 'service', category: 'بقالة وسوبر ماركت', name: 'ماركت البركة', phone: '01000000004', menu: 'ألبان، مخبوزات صباحية، خضار، توصيل مجاني فوق 200ج', link: '' },
-        { id: 6, type: 'group', category: 'توصيل ودليفري', name: 'جروب دليفري وطياري مدينة الفردوس', phone: '', menu: 'تنسيق طلبات السوبر ماركت والصيدليات والمطاعم', link: 'https://chat.whatsapp.com/' },
-        { id: 7, type: 'group', category: 'جروبات خدمية', name: 'جروب خدمات وصيانة سكان الفردوس', phone: '', menu: 'أعطال المياه والكهرباء والأمن وتوصيات الفنيين', link: 'https://chat.whatsapp.com/' }
+        { id: 1, type: 'service', category: 'صيدليات', name: 'صيدلية ادم وحمزة', phone: '01001316485', mapUrl: '', menu: 'توصيل سريع داخل مدينة الفردوس • استشارات صيدلانية', link: '' },
+        { id: 2, type: 'service', category: 'صيدليات', name: 'صيدلية النور (24 ساعة)', phone: '01000000001', mapUrl: '', menu: 'توصيل سريع داخل المدينة • استشارات صيدلانية', link: '' },
+        { id: 3, type: 'service', category: 'ماكينات صرافة', name: 'ATM البنك الأهلي', phone: '', mapUrl: 'https://maps.google.com/?q=29.927,31.015', menu: 'بجوار المول التجاري • متاحة 24 ساعة', link: '' },
+        { id: 4, type: 'service', category: 'مخابز', name: 'مخبز وحلواني الفردوس', phone: '01000000005', mapUrl: '', menu: 'عيش بلدي وفينو ومخبوزات طازجة يومياً من 6 صباحاً', link: '' },
+        { id: 5, type: 'service', category: 'محلات خضار', name: 'خضار وفواكه البركة', phone: '01000000006', mapUrl: '', menu: 'خضار طازج يومياً مع خدمة التوصيل للمنازل', link: '' },
+        { id: 6, type: 'service', category: 'مطاعم', name: 'مشويات وبيتزا الفردوس', phone: '01000000002', mapUrl: '', menu: 'بيتزا مارجريتا 160ج • كريب شاورما 110ج • وجبة كفتة 240ج', link: '' },
+        { id: 7, type: 'service', category: 'عيادات', name: 'مركز الفردوس الطبي (عيادات)', phone: '01000000007', mapUrl: '', menu: 'أطفال • باطنة • أسنان • جلدية', link: '' },
+        { id: 8, type: 'service', category: 'موان وصيانة', name: 'موان وأدوات صحية - أبو يوسف', phone: '01000000003', mapUrl: '', menu: 'سباكة، كهرباء، محابس، فلاتر، تشطيب سريع', link: '' },
+        { id: 9, type: 'service', category: 'فنيين المدينة', name: 'فني سباكة وكهرباء معتمد', phone: '01000000008', mapUrl: '', menu: 'صيانة منزلية سريعة داخل مدينة الفردوس', link: '' },
+        { id: 10, type: 'service', category: 'مراكز صيانة سيارات', name: 'مركز صيانة سيارات الفردوس', phone: '01000000009', mapUrl: '', menu: 'ميكانيكا • كهرباء • تكييف • تغيير زيوت', link: '' },
+        { id: 11, type: 'service', category: 'مغسلة سيارات', name: 'مغسلة سيارات بلس', phone: '01000000010', mapUrl: '', menu: 'غسيل كيماوي • تلميع • تنظيف داخلي', link: '' },
+        { id: 12, type: 'service', category: 'مغسلة ملابس', name: 'دراي كلين الفردوس', phone: '01000000011', mapUrl: '', menu: 'غسيل ومكوى بخار • استلام وتسليم للمنزل', link: '' },
+        { id: 13, type: 'service', category: 'حضانات ودروس', name: 'حضانة وسنتر الفردوس التعليمي', phone: '01000000012', mapUrl: '', menu: 'استضافة أطفال • تأسيس • دروس لجميع المراحل', link: '' },
+        { id: 14, type: 'service', category: 'مكتبات', name: 'مكتبة الطالب - الفردوس', phone: '01000000013', mapUrl: '', menu: 'أدوات مدرسية • تصوير مستندات • طباعة', link: '' },
+        { id: 15, type: 'service', category: 'الجهاز التنفيذي', name: 'مقر الجهاز التنفيذي لمدينة الفردوس', phone: '01000000014', mapUrl: '', menu: 'خدمة السكان والشكاوى والموافقات', link: '' },
+        { id: 16, type: 'service', category: 'أمن المدينة', name: 'غرفة عمليات أمن المدينة', phone: '01000000015', mapUrl: '', menu: 'متاح 24 ساعة لبلاغات الأمن والبوابات', link: '' },
+        { id: 17, type: 'service', category: 'أرقام طوارئ ونجدة', name: 'شرطة النجدة', phone: '122', mapUrl: '', menu: 'طوارئ أمنية على مدار الساعة', link: '' },
+        { id: 18, type: 'service', category: 'أرقام طوارئ ونجدة', name: 'الإسعاف المصري', phone: '123', mapUrl: '', menu: 'طوارئ طبية وحوادث على مدار الساعة', link: '' },
+        { id: 19, type: 'service', category: 'أرقام طوارئ ونجدة', name: 'المطافئ / الحماية المدنية', phone: '180', mapUrl: '', menu: 'بلاغات الحرائق والإنقاذ', link: '' },
+        { id: 20, type: 'service', category: 'أرقام طوارئ ونجدة', name: 'طوارئ الكهرباء', phone: '121', mapUrl: '', menu: 'أعطال وبلاغات انقطاع الكهرباء', link: '' },
+        { id: 21, type: 'service', category: 'أرقام طوارئ ونجدة', name: 'طوارئ الغاز', phone: '129', mapUrl: '', menu: 'بلاغات تسريب أو أعطال الغاز الطبيعي', link: '' },
+        { id: 22, type: 'group', category: 'توصيل ودليفري', name: 'جروب دليفري وطياري مدينة الفردوس', phone: '', mapUrl: '', menu: 'تنسيق طلبات السوبر ماركت والصيدليات والمطاعم', link: 'https://chat.whatsapp.com/' },
+        { id: 23, type: 'group', category: 'جروبات خدمية', name: 'جروب خدمات وصيانة سكان الفردوس', phone: '', mapUrl: '', menu: 'أعطال المياه والكهرباء والأمن وتوصيات الفنيين', link: 'https://chat.whatsapp.com/' }
       ]
     };
+
+    function populateAdminCategories() {
+      const sel = document.getElementById('fCategory');
+      const cats = SERVICE_TILES.filter(t => t.key !== 'الكل').map(t => t.key).concat(['جروبات خدمية']);
+      sel.innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
 
     function loadData() {
       try {
@@ -228,11 +306,12 @@
     function renderServiceIcons() {
       const box = document.getElementById('serviceIconsGrid');
       box.innerHTML = SERVICE_TILES.map(t => `
-        <button type="button" class="service-tile ${activeCategory === t.key ? 'active' : ''}" onclick="setCat('${t.key}')">
+        <button type="button" class="service-tile ${t.emergency ? 'emergency' : ''} ${activeCategory === t.key ? 'active' : ''}" onclick="setCat('${t.key}')">
           <span class="icon">${t.icon}</span>
           <span class="label">${t.label}</span>
         </button>
       `).join('');
+      document.getElementById('currentCatLabel').textContent = activeCategory;
     }
 
     function setCat(cat) {
@@ -251,34 +330,80 @@
       const services = state.items.filter(item => {
         if (item.type === 'group') return false;
         const matchCat = activeCategory === 'الكل' || item.category === activeCategory;
-        const matchQ = !q || `${item.name} ${item.category} ${item.menu}`.toLowerCase().includes(q);
+        const matchQ = !q || `${item.name} ${item.category} ${item.menu} ${item.phone}`.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
       document.getElementById('itemsList').innerHTML = services.length ? services.map(cardHTML).join('') :
-        `<div class="card">لا توجد نتائج مطابقة للبحث.</div>`;
+        `<div class="card">لا توجد نتائج مطابقة للبحث في قسم "${activeCategory}".</div>`;
 
       const groups = state.items.filter(item => item.type === 'group');
       document.getElementById('groupsList').innerHTML = groups.length ? groups.map(cardHTML).join('') :
         `<div class="card">لا توجد جروبات مضافة بعد.</div>`;
     }
 
+    function openLocModal(itemId) {
+      const item = state.items.find(x => x.id === itemId);
+      if (!item) return;
+      editingItemId = itemId;
+      document.getElementById('locModalSubtitle').textContent = `المكان: ${item.name}`;
+      document.getElementById('locInput').value = item.mapUrl || '';
+      document.getElementById('locModal').classList.add('open');
+    }
+
+    function closeLocModal() {
+      editingItemId = null;
+      document.getElementById('locModal').classList.remove('open');
+    }
+
+    function useCurrentGPS() {
+      if (!navigator.geolocation) return alert('المتصفح لا يدعم تحديد الموقع');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          document.getElementById('locInput').value = `https://maps.google.com/?q=${latitude},${longitude}`;
+        },
+        () => alert('تعذر الوصول للموقع الحالي، يمكنك لصق رابط الخرائط يدوياً.')
+      );
+    }
+
+    function clearLocation() {
+      document.getElementById('locInput').value = '';
+    }
+
+    function saveLocation() {
+      const item = state.items.find(x => x.id === editingItemId);
+      if (!item) return;
+      item.mapUrl = document.getElementById('locInput').value.trim();
+      saveData(state);
+      closeLocModal();
+      render();
+    }
+
     function cardHTML(item) {
       const cleanPhone = (item.phone || '').replace(/\D/g, '');
-      const waPhone = cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone;
+      const waPhone = cleanPhone.startsWith('0') && cleanPhone.length >= 10 ? '2' + cleanPhone : (cleanPhone.length >= 10 ? cleanPhone : '');
+      const isEmergency = item.category === 'أرقام طوارئ ونجدة';
+      const hasLoc = Boolean(item.mapUrl && item.mapUrl.trim());
       return `
         <div class="card">
           <div class="card-top">
             <div>
-              <strong>${item.name}</strong>
-              <div style="font-size:.82rem;color:var(--muted)">${item.phone || 'رابط مباشر'}</div>
+              <div class="card-title-row">
+                <strong>${item.name}</strong>
+                <button type="button" class="pin-btn ${hasLoc ? 'has-loc' : ''}" title="إضافة أو تعديل اللوكيشن" onclick="openLocModal(${item.id})">
+                  📍 ${hasLoc ? 'تعديل اللوكيشن' : '+ لوكيشن'}
+                </button>
+              </div>
+              <div style="font-size:.82rem;color:var(--muted);margin-top:3px;">${item.phone || (hasLoc ? 'متاح عبر اللوكيشن' : 'رابط مباشر')}</div>
             </div>
-            <span class="badge">${item.category}</span>
+            <span class="badge ${isEmergency ? 'emergency' : ''}">${item.category}</span>
           </div>
           ${item.menu ? `<div class="menu-box">${item.menu}</div>` : ''}
           <div class="actions">
             ${cleanPhone ? `<a class="btn btn-call" href="tel:${cleanPhone}">📞 اتصال</a>` : ''}
             ${waPhone ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${waPhone}">💬 واتساب</a>` : ''}
+            ${hasLoc ? `<a class="btn btn-map" target="_blank" rel="noopener" href="${item.mapUrl}">🗺️ فتح اللوكيشن</a>` : ''}
             ${item.link ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="${item.link}">🔗 فتح الرابط</a>` : ''}
           </div>
         </div>
@@ -290,6 +415,7 @@
       const name = document.getElementById('fName').value.trim();
       const category = document.getElementById('fCategory').value;
       const phone = document.getElementById('fPhone').value.trim();
+      const mapUrl = document.getElementById('fMapUrl').value.trim();
       const link = document.getElementById('fLink').value.trim();
       const menu = document.getElementById('fMenu').value.trim();
       if (!name) return alert('اكتب الاسم أولاً');
@@ -297,10 +423,10 @@
       if (type === 'alert') {
         state.alerts.unshift({ id: Date.now(), title: name, text: menu || 'تنبيه جديد' });
       } else {
-        state.items.unshift({ id: Date.now(), type, category, name, phone, link, menu });
+        state.items.unshift({ id: Date.now(), type, category, name, phone, mapUrl, link, menu });
       }
       saveData(state);
-      ['fName', 'fPhone', 'fLink', 'fMenu'].forEach(id => document.getElementById(id).value = '');
+      ['fName', 'fPhone', 'fMapUrl', 'fLink', 'fMenu'].forEach(id => document.getElementById(id).value = '');
       alert('تم الحفظ بنجاح');
       render();
     }
@@ -339,6 +465,7 @@
       render();
     }
 
+    populateAdminCategories();
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
