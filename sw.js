@@ -1,5 +1,5 @@
-const CACHE_NAME = 'ferdous-guide-v6';
-const ASSETS = ['./', './index.html', './manifest.json'];
+const CACHE_NAME = 'ferdous-guide-v8';
+const ASSETS = ['./', './index.html', './manifest.json', './data-2026.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
