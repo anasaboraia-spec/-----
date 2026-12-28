@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c5c" />
+  <title>دليل مدينة الفردوس</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #093540;
+      --accent: #e36414;
+      --bg: #f3f6f7;
+      --card: #ffffff;
+      --text: #1b262c;
+      --muted: #5c6f78;
+      --border: #e1e8eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 88px; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 18px 16px;
+      position: sticky; top: 0; z-index: 20; box-shadow: 0 3px 12px rgba(0,0,0,.14);
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    header p { margin: 4px 0 0; font-size: .84rem; opacity: .92; }
+    .container { max-width: 860px; margin: auto; padding: 14px; }
+    .welcome-card {
+      background: linear-gradient(120deg, #ffffff, #e9f3f5);
+      border: 1px solid #c9dfe4; border-right: 5px solid var(--primary);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15,76,92,.06);
+    }
+    .welcome-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--primary); }
+    .welcome-card p { margin: 0; font-size: .88rem; color: var(--text); line-height: 1.5; }
+    .alert-box {
+      background: #fff8eb; border: 1px solid #f5d08a; border-radius: 14px;
+      padding: 11px 14px; margin-bottom: 12px; font-size: .88rem;
+    }
+    .search-box input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      font-size: .95rem; background: #fff; outline: none; margin-bottom: 12px;
+    }
+    .section-title { margin: 8px 0 10px; font-size: .98rem; color: var(--primary); font-weight: 700; }
+    .icons-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .icons-grid { grid-template-columns: repeat(6, 1fr); } }
+    .service-tile {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 12px 8px; text-align: center; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .service-tile .icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; background: #edf5f7;
+    }
+    .service-tile .label { font-size: .8rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .service-tile.active {
+      border-color: var(--primary); background: #e8f3f5;
+      box-shadow: 0 4px 12px rgba(15,76,92,.14); transform: translateY(-1px);
+    }
+    .service-tile.active .icon { background: var(--primary); color: #fff; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badge { font-size: .76rem; background: #e8f1f3; color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
+    .menu-box {
+      background: #f8fafb; border-radius: 10px; padding: 10px; margin-top: 10px;
+      font-size: .86rem; white-space: pre-line; border: 1px dashed #d3dfe4;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      text-decoration: none; border: none; border-radius: 10px; padding: 9px 12px;
+      font-size: .85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-wa { background: #1ea952; color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-light { background: #eef3f5; color: var(--text); }
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      margin-bottom: 10px; font-size: .9rem; background: #fff;
+    }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 30;
+    }
+    .nav button {
+      background: none; border: none; color: var(--muted); font-size: .8rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .nav button.active { color: var(--primary); font-weight: 700; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏘️ دليل مدينة الفردوس</h1>
+    <p>خدمات • مطاعم ومنيوهات • موان • جروبات واتساب وتوصيل</p>
+  </header>
+
+  <main class="container">
+    <section id="tab-directory">
+      <div class="welcome-card">
+        <h2>أهلاً وسهلاً بسكان مدينة الفردوس 🌟</h2>
+        <p>كل خدمات المدينة في مكان واحد: صيدليات، بقالة، موان وصيانة، مطاعم بالمنيوهات، وتوصيل سريع — اختار الأيقونة المناسبة للوصول فوراً.</p>
+      </div>
+
+      <div id="alerts-area"></div>
+
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن صيدلية، مطعم، سباك، موان، أو جروب..." oninput="render()" />
+      </div>
+
+      <div class="section-title">الخدمات السريعة</div>
+      <div class="icons-grid" id="serviceIconsGrid"></div>
+
+      <div id="itemsList"></div>
+    </section>
+
+    <section id="tab-groups" class="hidden">
+      <div class="welcome-card">
+        <h2>💬 جروبات الواتساب والتوصيل — مدينة الفردوس</h2>
+        <p>انضم للجروبات الخدمية وجروبات الطيارين والتوصيل مباشرة.</p>
+      </div>
+      <div id="groupsList"></div>
+    </section>
+
+    <section id="tab-admin" class="hidden">
+      <div class="card">
+        <h3>➕ إضافة خدمة أو مطعم أو جروب</h3>
+        <select id="fType">
+          <option value="service">خدمة / محل</option>
+          <option value="group">جروب واتساب / توصيل</option>
+          <option value="alert">تنبيه / إعلان عاجل</option>
+        </select>
+        <input id="fName" placeholder="الاسم (مثال: صيدلية الشفاء / بيتزا روما)" />
+        <select id="fCategory">
+          <option value="صيدليات">صيدليات</option>
+          <option value="بقالة وسوبر ماركت">بقالة وسوبر ماركت</option>
+          <option value="موان وصيانة">موان وصيانة</option>
+          <option value="مطاعم">مطاعم</option>
+          <option value="توصيل ودليفري">توصيل ودليفري</option>
+          <option value="جروبات خدمية">جروبات خدمية</option>
+        </select>
+        <input id="fPhone" placeholder="رقم الهاتف (مثال: 010xxxxxxxx)" />
+        <input id="fLink" placeholder="رابط واتساب / منيو (اختياري)" />
+        <textarea id="fMenu" rows="3" placeholder="المنيو أو التفاصيل أو نص التنبيه..."></textarea>
+        <button class="btn btn-accent" onclick="addItem()">حفظ في الدليل</button>
+      </div>
+
+      <div class="card">
+        <h3>📦 نسخ احتياطي ومشاركة التحديثات (JSON)</h3>
+        <div class="actions">
+          <button class="btn btn-call" onclick="exportJSON()">تصدير JSON</button>
+          <button class="btn btn-light" onclick="document.getElementById('importFile').click()">استيراد JSON</button>
+          <button class="btn btn-light" onclick="resetDemo()">استعادة الافتراضي</button>
+          <input id="importFile" type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-tab="directory" onclick="switchTab('directory', this)">🏠 الدليل</button>
+    <button data-tab="groups" onclick="switchTab('groups', this)">💬 الجروبات</button>
+    <button data-tab="admin" onclick="switchTab('admin', this)">⚙️ الإدارة</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'ferdous_guide_data_v2';
+    const SERVICE_TILES = [
+      { key: 'الكل', label: 'الكل', icon: '✨' },
+      { key: 'صيدليات', label: 'صيدليات', icon: '💊' },
+      { key: 'بقالة وسوبر ماركت', label: 'بقالة وماركت', icon: '🛒' },
+      { key: 'موان وصيانة', label: 'موان وصيانة', icon: '🛠️' },
+      { key: 'مطاعم', label: 'مطاعم ومنيوهات', icon: '🍽️' },
+      { key: 'توصيل ودليفري', label: 'توصيل ودليفري', icon: '🛵' }
+    ];
+    let activeCategory = 'الكل';
+
+    const DEFAULT_DATA = {
+      alerts: [
+        { id: 'a1', title: 'تنبيه لسكان مدينة الفردوس', text: 'لضمان وصول أحدث الأسعار والمنيوهات، راجع قسم الجروبات أو التحديثات.' }
+      ],
+      items: [
+        { id: 1, type: 'service', category: 'صيدليات', name: 'صيدلية ادم وحمزة', phone: '01001316485', menu: 'توصيل سريع داخل مدينة الفردوس • استشارات صيدلانية', link: '' },
+        { id: 2, type: 'service', category: 'صيدليات', name: 'صيدلية النور (24 ساعة)', phone: '01000000001', menu: 'توصيل سريع داخل المدينة • استشارات صيدلانية', link: '' },
+        { id: 3, type: 'service', category: 'مطاعم', name: 'مشويات وبيتزا الفردوس', phone: '01000000002', menu: 'بيتزا مارجريتا 160ج • كريب شاورما 110ج • وجبة كفتة 240ج', link: '' },
+        { id: 4, type: 'service', category: 'موان وصيانة', name: 'موان وأدوات صحية - أبو يوسف', phone: '01000000003', menu: 'سباكة، كهرباء، محابس، فلاتر، تشطيب سريع', link: '' },
+        { id: 5, type: 'service', category: 'بقالة وسوبر ماركت', name: 'ماركت البركة', phone: '01000000004', menu: 'ألبان، مخبوزات صباحية، خضار، توصيل مجاني فوق 200ج', link: '' },
+        { id: 6, type: 'group', category: 'توصيل ودليفري', name: 'جروب دليفري وطياري مدينة الفردوس', phone: '', menu: 'تنسيق طلبات السوبر ماركت والصيدليات والمطاعم', link: 'https://chat.whatsapp.com/' },
+        { id: 7, type: 'group', category: 'جروبات خدمية', name: 'جروب خدمات وصيانة سكان الفردوس', phone: '', menu: 'أعطال المياه والكهرباء والأمن وتوصيات الفنيين', link: 'https://chat.whatsapp.com/' }
+      ]
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let state = loadData();
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function renderServiceIcons() {
+      const box = document.getElementById('serviceIconsGrid');
+      box.innerHTML = SERVICE_TILES.map(t => `
+        <button type="button" class="service-tile ${activeCategory === t.key ? 'active' : ''}" onclick="setCat('${t.key}')">
+          <span class="icon">${t.icon}</span>
+          <span class="label">${t.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function setCat(cat) {
+      activeCategory = cat;
+      render();
+    }
+
+    function render() {
+      renderServiceIcons();
+      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+
+      document.getElementById('alerts-area').innerHTML = (state.alerts || []).map(a =>
+        `<div class="alert-box"><strong>📢 ${a.title}:</strong> ${a.text}</div>`
+      ).join('');
+
+      const services = state.items.filter(item => {
+        if (item.type === 'group') return false;
+        const matchCat = activeCategory === 'الكل' || item.category === activeCategory;
+        const matchQ = !q || `${item.name} ${item.category} ${item.menu}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('itemsList').innerHTML = services.length ? services.map(cardHTML).join('') :
+        `<div class="card">لا توجد نتائج مطابقة للبحث.</div>`;
+
+      const groups = state.items.filter(item => item.type === 'group');
+      document.getElementById('groupsList').innerHTML = groups.length ? groups.map(cardHTML).join('') :
+        `<div class="card">لا توجد جروبات مضافة بعد.</div>`;
+    }
+
+    function cardHTML(item) {
+      const cleanPhone = (item.phone || '').replace(/\D/g, '');
+      const waPhone = cleanPhone.startsWith('0') ? '2' + cleanPhone : cleanPhone;
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:.82rem;color:var(--muted)">${item.phone || 'رابط مباشر'}</div>
+            </div>
+            <span class="badge">${item.category}</span>
+          </div>
+          ${item.menu ? `<div class="menu-box">${item.menu}</div>` : ''}
+          <div class="actions">
+            ${cleanPhone ? `<a class="btn btn-call" href="tel:${cleanPhone}">📞 اتصال</a>` : ''}
+            ${waPhone ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${waPhone}">💬 واتساب</a>` : ''}
+            ${item.link ? `<a class="btn btn-wa" target="_blank" rel="noopener" href="${item.link}">🔗 فتح الرابط</a>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function addItem() {
+      const type = document.getElementById('fType').value;
+      const name = document.getElementById('fName').value.trim();
+      const category = document.getElementById('fCategory').value;
+      const phone = document.getElementById('fPhone').value.trim();
+      const link = document.getElementById('fLink').value.trim();
+      const menu = document.getElementById('fMenu').value.trim();
+      if (!name) return alert('اكتب الاسم أولاً');
+
+      if (type === 'alert') {
+        state.alerts.unshift({ id: Date.now(), title: name, text: menu || 'تنبيه جديد' });
+      } else {
+        state.items.unshift({ id: Date.now(), type, category, name, phone, link, menu });
+      }
+      saveData(state);
+      ['fName', 'fPhone', 'fLink', 'fMenu'].forEach(id => document.getElementById(id).value = '');
+      alert('تم الحفظ بنجاح');
+      render();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ferdous-guide-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = JSON.parse(reader.result);
+          saveData(state);
+          render();
+          alert('تم استيراد البيانات');
+        } catch {
+          alert('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemo() {
+      if (!confirm('استعادة البيانات الافتراضية؟')) return;
+      state = structuredClone(DEFAULT_DATA);
+      saveData(state);
+      render();
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+    render();
+  </script>
+</body>
+</html>
